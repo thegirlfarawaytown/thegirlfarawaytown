@@ -36,8 +36,6 @@
   <a href="https://github.com/thegirlfarawaytown/tce-monitoring"><img src="assets/arch.svg" alt="架构图：腾讯云 CVM / Monitor API 与 MariaDB API 分别由 cvm_exporter:8000 与 db_exporter:8001 采集，写入 Prometheus:9090，再由 Grafana:9091 展示" width="100%"></a>
 </p>
 
----
-
 ### FIG.02 · [log-mask](https://github.com/thegirlfarawaytown/log-mask)
 
 **Java 日志脱敏组件**（**Java 8+ · Logback · Log4j2 · Spring Boot · Maven 多模块**，core 模块不依赖任何日志框架）。
@@ -97,5 +95,5 @@
 | 形态 | 配置走环境变量与 `application.yml`，不硬编码任何云平台域名、凭证或绝对路径 |
 
 <p align="center">
-  <sub>thegirlfarawaytown · github.com/thegirlfarawaytown · 云平台监控 · 可复现的采集 · 一条命令的交付</sub>
+  <sub>thegirlfarawaytown · github.com/thegirlfarawaytown · 云平台监控 · 日志脱敏 · 两条都不改业务代码的路</sub>
 </p>
