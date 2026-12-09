@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-label="thegirlfarawaytown — 腾讯云专有云 CVM 与 MariaDB/TDSQL 监控。PROMETHEUS · GRAFANA · DOCKER · ZERO DEPENDENCIES。github.com/thegirlfarawaytown">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141413"/>
+      <stop offset="100%" stop-color="#23211e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="240" rx="18" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="238.5" rx="17.5" fill="none" stroke="#3a352f" stroke-width="1.5"/>
+  <rect x="64" y="58" width="6" height="124" rx="3" fill="#d97757"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei','Segoe UI',-apple-system,sans-serif">
+    <text x="96" y="104" font-size="46" font-weight="700" fill="#f6f4f0" letter-spacing="0.5">thegirlfarawaytown</text>
+    <text x="96" y="146" font-size="23" fill="#cfc9bf">腾讯云专有云 · CVM 与 MariaDB / TDSQL 监控</text>
+    <text x="96" y="181" font-size="15" fill="#8d877d" letter-spacing="2.6">PROMETHEUS · GRAFANA · DOCKER · ZERO DEPENDENCIES</text>
+  </g>
+
+  <g opacity="0.9" transform="translate(1120,120)">
+    <polyline points="0,44 34,44 34,0 78,0 78,26 120,26" fill="none" stroke="#d97757" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="0" cy="44" r="5.5" fill="#d97757"/>
+    <circle cx="120" cy="26" r="5.5" fill="#d97757"/>
+  </g>
+</svg>

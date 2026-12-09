@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="架构图：腾讯云 CVM / Monitor API 与 MariaDB API 分别由 cvm_exporter:8000 与 db_exporter:8001 采集，写入 Prometheus:9090，再由 Grafana:9091 展示">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141413"/>
+      <stop offset="100%" stop-color="#20201d"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7d776d"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="400" rx="18" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="17.5" fill="none" stroke="#3a352f" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei','Segoe UI',-apple-system,sans-serif">
+
+    <!-- 云平台 -->
+    <rect x="34" y="72" width="248" height="76" rx="10" fill="#1d1c19" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="158" y="106" text-anchor="middle" font-size="17" fill="#e9e5dd">腾讯云 CVM / Monitor</text>
+    <text x="158" y="130" text-anchor="middle" font-size="13" fill="#8d877d">DescribeInstances · GetMonitorData</text>
+
+    <rect x="34" y="248" width="248" height="76" rx="10" fill="#1d1c19" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="158" y="282" text-anchor="middle" font-size="17" fill="#e9e5dd">腾讯云 MariaDB</text>
+    <text x="158" y="306" text-anchor="middle" font-size="13" fill="#8d877d">DescribeDBDetailMetrics</text>
+
+    <!-- exporter -->
+    <rect x="392" y="72" width="228" height="76" rx="10" fill="#241f1b" stroke="#d97757" stroke-width="1.6"/>
+    <text x="506" y="106" text-anchor="middle" font-size="17" fill="#f6f4f0">cvm_exporter</text>
+    <text x="506" y="130" text-anchor="middle" font-size="13" fill="#c9a08f">:8000 /metrics</text>
+
+    <rect x="392" y="248" width="228" height="76" rx="10" fill="#241f1b" stroke="#d97757" stroke-width="1.6"/>
+    <text x="506" y="282" text-anchor="middle" font-size="17" fill="#f6f4f0">db_exporter</text>
+    <text x="506" y="306" text-anchor="middle" font-size="13" fill="#c9a08f">:8001 /metrics</text>
+
+    <!-- prometheus -->
+    <rect x="728" y="160" width="182" height="76" rx="10" fill="#1d1c19" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="819" y="194" text-anchor="middle" font-size="17" fill="#e9e5dd">Prometheus</text>
+    <text x="819" y="218" text-anchor="middle" font-size="13" fill="#8d877d">:9090 · 60s</text>
+
+    <!-- grafana -->
+    <rect x="990" y="160" width="176" height="76" rx="10" fill="#1d1c19" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="1078" y="194" text-anchor="middle" font-size="17" fill="#e9e5dd">Grafana</text>
+    <text x="1078" y="218" text-anchor="middle" font-size="13" fill="#8d877d">:9091 · 3 块仪表盘</text>
+
+    <!-- 箭头 -->
+    <line x1="284" y1="110" x2="384" y2="110" stroke="#7d776d" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="284" y1="286" x2="384" y2="286" stroke="#7d776d" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 622 110 L 684 110 L 684 192 L 720 192" fill="none" stroke="#7d776d" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 622 286 L 684 286 L 684 204 L 720 204" fill="none" stroke="#7d776d" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="912" y1="198" x2="982" y2="198" stroke="#7d776d" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 底部说明 -->
+    <text x="34" y="372" font-size="13" fill="#6f6a62">docker compose up -d  ·  两个 exporter 与 Prometheus、Grafana 同起  ·  数据源与仪表盘自动装载</text>
+  </g>
+</svg>
