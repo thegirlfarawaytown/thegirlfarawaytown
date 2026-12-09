@@ -6,13 +6,14 @@
   <img src="https://img.shields.io/badge/since-2020--02-141413?style=flat-square" alt="since 2020-02">
   <img src="https://img.shields.io/badge/license-Apache--2.0-141413?style=flat-square" alt="Apache-2.0">
   <img src="https://img.shields.io/badge/python-3.8%2B-141413?style=flat-square" alt="Python 3.8+">
-  <img src="https://img.shields.io/badge/stack-Prometheus_·_Grafana_·_Docker-141413?style=flat-square" alt="Prometheus · Grafana · Docker">
+  <img src="https://img.shields.io/badge/java-8%2B-141413?style=flat-square" alt="Java 8+">
+  <img src="https://img.shields.io/badge/stack-Prometheus_·_Grafana_·_Spring_Boot-141413?style=flat-square" alt="Prometheus · Grafana · Spring Boot">
   <a href="https://github.com/thegirlfarawaytown/tce-monitoring"><img src="https://img.shields.io/badge/dependencies-0-d97757?style=flat-square" alt="0 third-party dependencies"></a>
 </p>
 
-**把云平台里看不见的指标，收拾成能交付的东西。** 这里放云平台监控相关的实践：把腾讯云专有云（TCE）散落在 API 里的 CVM 与数据库指标，收拢成 Prometheus 能抓、Grafana 能看、告警能响的一套东西。
+**把该看见的指标显出来，把不该留痕的数据藏起来。** 这里放两类东西：云平台的监控采集——把腾讯云专有云（TCE）散落在 API 里的 CVM 与数据库指标，收拢成 Prometheus 能抓、Grafana 能看、告警能响的一套；以及 Java 应用里的日志脱敏——让手机号、密码这类字段在落盘之前就被遮住。
 
-坚守原则：**零第三方依赖 · 配置全走环境变量 · 一条命令起全栈**
+坚守原则：**不改业务代码 · 不引多余依赖 · 一条命令跑起来**
 
 ---
 
@@ -37,7 +38,26 @@
 
 ---
 
-## 一条链上的五段
+### FIG.02 · [log-mask](https://github.com/thegirlfarawaytown/log-mask)
+
+**Java 日志脱敏组件**（**Java 8+ · Logback · Log4j2 · Spring Boot · Maven 多模块**，core 模块不依赖任何日志框架）。
+
+《个人信息保护法》之后，日志里出现明文手机号、身份证、密码已经是合规红线。log-mask 的做法是把脱敏下沉到日志框架的输出层——业务代码照常 `log.info(...)`，遮罩发生在消息真正落盘之前。
+
+- **零侵入**：Spring Boot 引一个 Starter 就行，**不用改 `logback.xml`**；非 Spring Boot 注册三条 `conversionRule` 即可——业务代码一行都不用动
+- **多框架覆盖**：Logback 的 `%msg` 转换器、Log4j2 的 `RewritePolicy`、logstash-logback-encoder 的 `ValueMasker` 三条路径都实现了，JSON 结构化日志同样生效
+- **四种算法，`hash` 是差异点**：`common` 保留头尾（`138****5678`）、`full` 全遮、`keep-length` 等长、`hash` 输出稳定哈希——同一手机号在 N 条日志里得到同一个哈希，能做链路关联与问题追踪，但拿到日志的人无法还原原文
+- **规则四种来源**：字段名关键词、正则、`@Mask` 注解、SPI 自定义，还能按 logger 名限定生效范围，避免误伤正常数字
+- **开箱即用**：内置 `password` / `token` / `secret` 等关键词，以及手机号、身份证、银行卡正则，全部预编译复用 `Pattern`，不命中时走快速返回
+- **8 个 Maven 模块，边界清晰**：`log-mask-core` 不依赖任何日志框架，可单独当工具库用；框架特定代码只存在于适配模块，新增一个框架支持不影响已有功能
+
+<p align="center">
+  <a href="https://github.com/thegirlfarawaytown/log-mask"><img src="assets/card-log-mask.svg" alt="log-mask 效果示意：原始日志 phone=13812345678 password=123456，落盘后变成 phone=138****5678 password=******，业务代码无需改动" width="100%"></a>
+</p>
+
+---
+
+## tce-monitoring · 一条链上的五段
 
 私有云监控的常态是：指标在 API 里、面板在别处、配置散在几台机器的环境变量里。这套东西想做的，是把它们拧成一件——每一段都能单独跑，也都能一条命令一起起来。
 
@@ -53,11 +73,12 @@
 
 ## 仓库索引
 
-当前 1 个公开项目：
+当前 2 个公开项目：
 
 | 仓库 | 语言 | 一句话 |
 |---|---|---|
 | [tce-monitoring](https://github.com/thegirlfarawaytown/tce-monitoring) | Python | 腾讯云专有云 CVM 与 MariaDB/TDSQL 监控套件：两个零依赖 exporter + 三块仪表盘 + 告警规则，一条命令起全栈 |
+| [log-mask](https://github.com/thegirlfarawaytown/log-mask) | Java | Java 日志脱敏组件：把脱敏下沉到日志框架输出层，业务代码照常 `log.info(...)`，Logback / Log4j2 / JSON 多框架零侵入 |
 | [thegirlfarawaytown](https://github.com/thegirlfarawaytown/thegirlfarawaytown) | — | 本仓库（主页） |
 
 ---
@@ -66,13 +87,14 @@
 
 | 维度 | 数据 |
 |---|---|
-| 协议 | Apache-2.0（内置 `tcecloud` SDK 同为 Apache-2.0，版权与许可随目录保留） |
-| 语言 | Python 3.8+，核心仅标准库 |
-| 技术栈 | Prometheus · Grafana · Docker Compose · PyPI |
-| 采集指标 | CVM 7 项 · 数据库 9 项（5 分钟原生粒度） |
-| 依赖 | 核心 **0** 个第三方依赖；`tools/` 按需装 `requests`，Remote Write 另需 `python-snappy` + `protobuf` |
-| 交付物 | 2 个 exporter 命令行 · 1 套 docker compose 全栈 · 3 块 Grafana 仪表盘 · 1 份告警规则 |
-| 形态 | 本地优先：所有配置走环境变量，不硬编码任何云平台域名、凭证或绝对路径 |
+| 项目 | 2 个：`tce-monitoring`（云平台监控）· `log-mask`（日志脱敏） |
+| 协议 | Apache-2.0 ×2（`tce-monitoring` 内置的 `tcecloud` SDK 同为 Apache-2.0，版权与许可随目录保留） |
+| 语言 | Python 3.8+ · Java 8+ |
+| 技术栈 | Prometheus · Grafana · Docker Compose · Spring Boot · Logback · Log4j2 · Maven · PyPI |
+| 能力面 | CVM 7 项 + 数据库 9 项指标（5 分钟原生粒度）· 4 种脱敏算法 · 4 类规则来源 |
+| 依赖 | 两个项目的核心模块**运行时零第三方依赖**：`tce-monitoring` 只用 Python 标准库，`log-mask-core` 连 slf4j 都不依赖（唯一依赖是 test 作用域的 JUnit） |
+| 交付物 | 2 个 exporter 命令行 · 1 套 docker compose 全栈 · 3 块 Grafana 仪表盘 · 8 个 Maven 模块 · GitHub Actions CI |
+| 形态 | 配置走环境变量与 `application.yml`，不硬编码任何云平台域名、凭证或绝对路径 |
 
 <p align="center">
   <sub>thegirlfarawaytown · github.com/thegirlfarawaytown · 云平台监控 · 可复现的采集 · 一条命令的交付</sub>

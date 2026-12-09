@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="log-mask 效果示意：原始日志 phone=13812345678 password=123456，落盘后变成 phone=138****5678 password=******，业务代码无需改动">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141413"/>
+      <stop offset="100%" stop-color="#20201d"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7d776d"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="17.5" fill="none" stroke="#3a352f" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei','Segoe UI',-apple-system,sans-serif">
+    <text x="40" y="52" font-size="15" fill="#8d877d" letter-spacing="1.2">LOG-MASK · 日志脱敏在落盘前发生</text>
+  </g>
+
+  <!-- 原始日志 -->
+  <rect x="40" y="100" width="500" height="90" rx="10" fill="#1d1c19" stroke="#5a5248" stroke-width="1.5"/>
+  <text x="60" y="86" font-size="13" fill="#8d877d" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">原始日志 · 业务代码直接写</text>
+  <text x="64" y="152" font-size="17" fill="#cfc9bf" font-family="'Consolas','Menlo','DejaVu Sans Mono',monospace">用户登录 phone=13812345678 password=123456</text>
+
+  <!-- 箭头 -->
+  <line x1="556" y1="145" x2="644" y2="145" stroke="#7d776d" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 落盘后 -->
+  <rect x="660" y="100" width="500" height="90" rx="10" fill="#241f1b" stroke="#d97757" stroke-width="1.6"/>
+  <text x="680" y="86" font-size="13" fill="#c9a08f" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">落盘后 · 已脱敏</text>
+  <text x="684" y="152" font-size="17" font-family="'Consolas','Menlo','DejaVu Sans Mono',monospace"><tspan fill="#cfc9bf">用户登录 phone=</tspan><tspan fill="#d97757">138****5678</tspan><tspan fill="#cfc9bf"> password=</tspan><tspan fill="#d97757">******</tspan></text>
+
+  <!-- 底部说明 -->
+  <g font-family="'PingFang SC','Microsoft YaHei','Segoe UI',-apple-system,sans-serif">
+    <text x="40" y="248" font-size="14" fill="#6f6a62">业务代码照常 log.info(...)  ·  零侵入  ·  Logback / Log4j2 / JSON 结构化日志统一生效</text>
+  </g>
+</svg>
